@@ -1,0 +1,91 @@
+════════════════════════════════════════════════════════════════
+  EXPLORADOR DE ARCHIVO — Guía de instalación
+════════════════════════════════════════════════════════════════
+
+REQUISITOS
+──────────
+• Windows 10/11 (64 bits)
+• Visual Studio 2022 Community (gratis) con:
+    - Carga de trabajo: ".NET Desktop Development"
+• .NET 8.0 SDK (incluido en VS2022)
+• Conexión a internet (para restaurar NuGet al compilar)
+
+INSTALACIÓN PASO A PASO
+────────────────────────
+1. Extrae el ZIP en cualquier carpeta (ej. C:\Proyectos\)
+
+2. Abre Visual Studio 2022
+
+3. Selecciona "Abrir un proyecto o solución"
+   → Navega hasta la carpeta extraída
+   → Selecciona "Explorador de Archivo.sln"
+
+4. VS pregunta por NuGet. Acepta "Restaurar paquetes"
+   (también: Herramientas → Administrador de paquetes NuGet
+    → Consola → escribe: Update-Package -reinstall)
+
+5. Presiona F5 o el botón ▶ para compilar y ejecutar
+
+════════════════════════════════════════════════════════════════
+  CONFIGURACIÓN INICIAL (primer uso)
+════════════════════════════════════════════════════════════════
+
+SPOTIFY (portadas y metadatos de canciones)
+────────────────────────────────────────────
+1. Ve a https://developer.spotify.com/dashboard
+2. Inicia sesión → "Create App"
+3. Copia Client ID y Client Secret
+4. En el programa: clic en cualquier audio → botón "🎵 Reproducir"
+   → ícono Spotify → ingresa las credenciales
+
+CORREO ELECTRÓNICO (Gmail)
+──────────────────────────
+1. En tu cuenta Gmail: 
+   Configuración → Seguridad → Verificación en 2 pasos → ACTIVAR
+2. Luego: Configuración → Seguridad → Contraseñas de aplicaciones
+3. Crea una para "Correo / Windows" → copia los 16 caracteres
+4. En el programa: Correo → campo "De": tu@gmail.com
+   Campo Contraseña: los 16 caracteres (NO tu contraseña normal)
+   Servidor: smtp.gmail.com, Puerto: 587
+
+GEOLOCALIZACIÓN GPS
+────────────────────
+1. Abre una imagen JPG/JPEG
+2. Se carga el mapa automáticamente
+3. Si tiene GPS: muestra marcador 📷 en la ubicación
+4. Para asignar GPS: haz clic en el mapa → marcador 📍
+5. Pulsa "Guardar ubicación en imagen"
+
+BASE DE DATOS EXTERNA (MariaDB / PostgreSQL / SQL Server)
+──────────────────────────────────────────────────────────
+1. Clic derecho en cualquier archivo → "🗄 Exportar a base de datos"
+2. Selecciona el motor
+3. Ingresa servidor, puerto, usuario y contraseña
+4. Para SQLite local: funciona sin configuración
+
+════════════════════════════════════════════════════════════════
+  FUNCIONES PRINCIPALES
+════════════════════════════════════════════════════════════════
+
+EXPLORADOR
+ ✔ Vista cuadrícula y lista
+ ✔ Clic derecho: Copiar / Cortar / Pegar / Eliminar / Renombrar
+ ✔ Clic derecho: Exportar a base de datos
+ ✔ Todo se abre dentro del programa (PDF, TXT, código, imágenes)
+
+METADATOS DE CANCIONES
+ ✔ Álbum, Artista, Título: leídos con TagLibSharp (ya incluido)
+ ✔ Portada: obtenida de Spotify o iTunes
+ Para leer sin internet: TagLibSharp lee el MP3/FLAC directamente
+
+EXPORTACIÓN SOPORTADA
+ ✔ CSV, JSON, XML, TXT (Convertidor)
+ ✔ SQLite local (integrado, sin configuración)
+ ✔ GeoJSON (imágenes con GPS)
+ ✔ PNG (gráficas)
+ ✔ MariaDB, PostgreSQL, SQL Server (requiere NuGet adicional):
+    PM> Install-Package MySqlConnector       (MariaDB/MySQL)
+    PM> Install-Package Npgsql               (PostgreSQL)
+    PM> Install-Package Microsoft.Data.SqlClient (SQL Server)
+
+════════════════════════════════════════════════════════════════
